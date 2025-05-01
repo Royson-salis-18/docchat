@@ -1,109 +1,79 @@
+# DocChat - Interactive Document Q&A System
 
-# Deepseek PDF Chat
-
-A application that enables users to upload PDF documents and ask questions about their content using LangChain and Ollama. The system utilizes embeddings and vector storage for efficient document retrieval and provides concise, context-aware answers.
+An application that allows users to ask questions about their PDF documents using local language models.
 
 ## Features
 
-- PDF document upload and processing
-- Text chunking and embedding generation
-- Semantic search for relevant context retrieval
-- Question answering using the Deepseek language model
-- Streamlit-based user interface
+- PDF document processing and semantic search
+- Interactive chat interface to ask questions about documents
+- Uses local LLMs via Ollama for document analysis
+- Privacy-focused (no data sent to external APIs)
+- Customizable document processing settings
 
-## Prerequisites
+## Requirements
 
-- Python 3.9+
-- Ollama installed and running locally
-- The Deepseek model downloaded in Ollama
+- Python 3.8+
+- [Ollama](https://github.com/ollama/ollama) installed locally
+- The following models pulled in Ollama:
+  - `deepseek-embedding:latest` (or another embedding model)
+  - `deepseek-r1:latest` (or another LLM)
 
 ## Installation
 
-1. Clone the repository:
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/yourusername/docchat.git
+   cd docchat
+   ```
 
-```bash
-git clone https://github.com/yourusername/pdf-qa-system.git
-cd deepseek-ollama
-```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-2. Create and activate a virtual environment:
+3. Make sure Ollama is running:
+   ```bash
+   ollama serve
+   ```
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
-```
-
-3. Install the required packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Project Structure
-
-```
-pdf-qa-system/
-├── main.py                # Main application file
-├── pdfs/                  # Directory for uploaded PDFs
-├── requirements.txt       # Project dependencies
-├── .gitignore             # Git ignore file
-└── README.md              # Project documentation
-```
-
-## Dependencies
-
-```
-streamlit
-pypdf
-langchain
-langchain-community
-langchain-core
-langchain-ollama
-```
+4. Download required models:
+   ```bash
+   ollama pull deepseek-embedding:latest
+   ollama pull deepseek-r1:latest
+   ```
 
 ## Usage
 
-1. Start the Ollama service and ensure the Deepseek model is available:
+1. Run the application:
+   ```bash
+   streamlit run app.py
+   ```
 
-```bash
-ollama run deepseek-r1:1.5b
-```
+2. Open your browser at `http://localhost:8501`
 
-2. Run the Streamlit application:
-
-```bash
-streamlit run main.py
-```
-
-3. Access the application in your web browser at `http://localhost:8501`
-
-4. Upload a PDF document using the file uploader
-
-5. Ask questions about the document content using the chat input
+3. Upload a PDF document and start asking questions!
 
 ## Configuration
 
-Key parameters can be adjusted in the `Config` class within `main.py`:
+Advanced settings are available in the sidebar:
+- **Chunk Size**: Controls the size of document segments (default: 2000)
+- **Chunk Overlap**: Controls overlap between segments (default: 200)
+- **Results to Retrieve**: Number of document chunks to use for answers (default: 4)
 
-- `CHUNK_SIZE`: Size of text chunks (default: 1000)
-- `CHUNK_OVERLAP`: Overlap between chunks (default: 200)
-- `MODEL_NAME`: Ollama model to use (default: "deepseek-r1:1.5b")
-- `MAX_RETRIES`: Maximum retry attempts for operations (default: 3)
+## Project Structure
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+- `app.py`: Main Streamlit application interface
+- `doc_processor.py`: Document processing and Q&A logic
+- `document_storage/`: Directory for storing uploaded documents
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT License - Copyright (c) 2025 Royson Salis
 
 ## Acknowledgments
 
-- LangChain for the document processing pipeline
-- Ollama for the local language model hosting
-- Streamlit for the web interface framework
+This project was inspired by similar PDF chat implementations but has been completely rewritten with substantial improvements and architectural changes including:
+- Object-oriented design pattern
+- Enhanced error handling and logging
+- Improved user interface with advanced settings
+- More robust document processing pipeline
