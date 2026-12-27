@@ -2,6 +2,13 @@
 
 A privacy-first **Streamlit + LangChain + FAISS + Ollama** document assistant that indexes local PDF files (including included smart-farming research papers) and answers questions offline using local embeddings and LLMs.
 
+
+## Real-World Application & Why It Exists
+
+Researchers, students, and agronomy teams working with confidential or offline technical PDFs often cannot upload documents to cloud AI APIs due to privacy or connectivity limits.
+
+- **Problem solved**: Runs 100% locally via Ollama + FAISS so users can query multi-page research papers and manuals without data leaving their machine.
+
 ---
 
 ## Architecture
